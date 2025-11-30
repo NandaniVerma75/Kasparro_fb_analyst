@@ -1,0 +1,68 @@
+# ============================================================
+# CONFIGURATION FOR AGENTIC FACEBOOK PERFORMANCE ANALYST
+# ============================================================
+
+project:
+  name: "kasparro-fb-ads-analyst"
+  version: "1.0"
+  description: "Agentic system to analyze Facebook ads performance and generate insights + creatives."
+
+paths:
+  dataset_path: "data/synthetic_fb_ads_undergarments.csv"
+
+  reports_dir: "reports/"
+  insights_path: "reports/insights.json"
+  creatives_path: "reports/creatives.json"
+  final_report: "reports/final_report.md"
+
+agents:
+  planner:
+    enabled: true
+    model: "gpt-4.1"
+    temperature: 0.3
+    output_format: "json"
+
+  data_agent:
+    enabled: true
+    model: "gpt-4.1-mini"
+    temperature: 0.1
+
+  insight_agent:
+    enabled: true
+    model: "gpt-4.1"
+    temperature: 0.4
+
+  evaluator:
+    enabled: true
+    model: "gpt-4.1"
+    temperature: 0.2
+    thresholds:
+      ctr_drop_percent: 20
+      roas_drop_percent: 15
+      significance_level: 0.05
+
+  creative_generator:
+    enabled: true
+    model: "gpt-4o-mini"
+    temperature: 0.8
+
+orchestration:
+  task_flow:
+    - planner
+    - data_agent
+    - insight_agent
+    - evaluator
+    - creative_generator
+
+output:
+  format: "markdown"
+  include:
+    - validated_insights
+    - creative_ideas
+    - numeric_summary
+    - thought_process_summaries
+
+logging:
+  level: "INFO"
+  save_logs: true
+  log_file: "logs/system.log"

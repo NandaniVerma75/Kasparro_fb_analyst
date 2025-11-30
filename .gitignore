@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+logs/*
+reports/*.json
+reports/*.md
+reports/*.pdf
+.idea/
+.vscode/
+data/*.csv
+!data/sample_fb_ads.csv
